@@ -1,5 +1,4 @@
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -7,6 +6,15 @@ import Medicines from "./pages/Medicines";
 import WeeklyReport from "./pages/WeeklyReport";
 import DashboardLayout from "./components/DashboardLayout";
 import Schedule from "./pages/Schedule";
+import History from "./pages/History";
+
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+}
 
 function App() {
   return (
@@ -17,37 +25,57 @@ function App() {
         <Route
           path="/dashboard"
           element={
-            <DashboardLayout>
-              <Dashboard />
-            </DashboardLayout>
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Dashboard />
+              </DashboardLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/medicines"
           element={
-            <DashboardLayout>
-              <Medicines />
-            </DashboardLayout>
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Medicines />
+              </DashboardLayout>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/weekly-report"
           element={
-            <DashboardLayout>
-              <WeeklyReport />
-            </DashboardLayout>
+            <ProtectedRoute>
+              <DashboardLayout>
+                <WeeklyReport />
+              </DashboardLayout>
+            </ProtectedRoute>
           }
         />
+
         <Route
-  path="/schedule"
-  element={
-    <DashboardLayout>
-      <Schedule />
-    </DashboardLayout>
-  }
-/>
+          path="/history"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <History />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/schedule"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Schedule />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
